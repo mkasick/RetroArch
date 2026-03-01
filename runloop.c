@@ -7678,7 +7678,9 @@ bool runloop_get_entry_state_path(char *s, size_t len, int slot)
       return false;
 
    _len = strlcpy(s, name_savestate, len);
-   snprintf(s + _len, len - _len, "%d.entry", slot);
+   
+   if (slot > 0)
+       snprintf(s + _len, len - _len, "%d", slot);
 
    return true;
 }

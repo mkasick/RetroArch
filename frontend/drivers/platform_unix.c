@@ -31,7 +31,7 @@
 #include <linux/version.h>
 #if __STDC_VERSION__ >= 199901L && !defined(ANDROID)
 #include "feralgamemode/gamemode_client.h"
-#define FERAL_GAMEMODE
+//#define FERAL_GAMEMODE
 #endif
 /* inotify API was added in 2.6.13 */
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,13)
@@ -1796,7 +1796,7 @@ static void frontend_unix_get_env(int *argc,
    else if (home)
    {
       size_t _len = strlcpy(base_path, home, sizeof(base_path));
-      strlcpy(base_path + _len, "/.config/retroarch", sizeof(base_path) - _len);
+      strlcpy(base_path + _len, "/configs/retroarch", sizeof(base_path) - _len);
    }
    else
       strlcpy(base_path, "retroarch", sizeof(base_path));
@@ -2390,7 +2390,7 @@ static int frontend_unix_parse_drive_list(void *data, bool load_content)
    else if (home)
    {
       size_t _len = strlcpy(base_path, home, sizeof(base_path));
-      strlcpy(base_path + _len, "/.config/retroarch", sizeof(base_path) - _len);
+      strlcpy(base_path + _len, "/configs/retroarch", sizeof(base_path) - _len);
    }
 #endif
 

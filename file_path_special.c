@@ -158,7 +158,7 @@ bool fill_pathname_application_data(char *s, size_t len)
    const char *xdg     = getenv("XDG_CONFIG_HOME");
    const char *appdata = getenv("HOME");
 
-   /* XDG_CONFIG_HOME falls back to $HOME/.config with most Unix systems */
+   /* XDG_CONFIG_HOME falls back to $HOME/configs with most Unix systems */
    /* On Haiku, it is set by default to /home/user/config/settings */
    if (xdg)
    {
@@ -174,7 +174,7 @@ bool fill_pathname_application_data(char *s, size_t len)
             "config/settings/retroarch/", len);
 #else
       fill_pathname_join(s, appdata,
-            ".config/retroarch/", len);
+            "configs/retroarch/", len);
 #endif
       return true;
    }

@@ -333,6 +333,13 @@ static void rcheevos_award_achievement(const rc_client_achievement_t* cheevo)
       }
    }
 
+   const char* cheevos_cmd = settings->arrays.cheevos_cmd;
+   if (cheevos_cmd[0]) {
+     char cmdargs[256];
+     snprintf(cmdargs, sizeof(cmdargs), "%s %u \"%s\" \"%s\" > /dev/null 2>/dev/null", cheevos_cmd, cheevo->id, cheevo->title, cheevo->description);
+     system(cmdargs);
+   }
+
 #ifdef HAVE_AUDIOMIXER
    /* Play the unlock sound */
    if (settings->bools.cheevos_unlock_sound_enable)
@@ -351,9 +358,10 @@ static void rcheevos_award_achievement(const rc_client_achievement_t* cheevo)
       {
          const char *path_directory_screenshot = settings->paths.directory_screenshot;
          video_driver_state_t* video_st = video_state_get_ptr();;
-         snprintf(shotname, shotname_len, "%s/%s-cheevo-%u",
+         snprintf(shotname, shotname_len, "%s/%s - %s (%u)",
             path_directory_screenshot,
             path_basename(path_get(RARCH_PATH_BASENAME)),
+            cheevo->title,
             (unsigned)cheevo->id);
          shotname[shotname_len - 1] = '\0';
 
